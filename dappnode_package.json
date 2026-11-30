@@ -13,6 +13,13 @@
   "chain": "ethereum",
   "description": "Erigon is an implementation of Ethereum (execution layer with embeddable consensus layer), on the efficiency frontier.",
   "license": "GPL-3.0",
+  "nodes": {
+    "erigon": {
+      "role": "execution",
+      "probe": { "kind": "ethereum-execution", "rpcPort": 8545, "enginePort": 8551 },
+      "report": "healthcheck"
+    }
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dappnode/DAppNodePackage-erigon-generic.git"
@@ -31,7 +38,7 @@
     {
       "arg": "STAKER_SCRIPTS_VERSION",
       "repo": "dappnode/staker-package-scripts",
-      "version": "v0.1.2"
+      "version": "v0.1.3"
     }
   ]
 }
