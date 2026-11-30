@@ -19,5 +19,6 @@
     "homepage": "https://github.com/ledgerwatch/erigon"
   },
   "name": "hoodi-erigon.dnp.dappnode.eth",
+  "nodes": { "erigon": { "network": "hoodi" } },
   "version": "0.1.6"
 }

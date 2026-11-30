@@ -1,0 +1,22 @@
+name: Node status test
+
+on:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      NODE_STATUS_TOOLS: staker-package-scripts/scripts/node_status_tools.sh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: dappnode/staker-package-scripts
+          path: staker-package-scripts
+      - name: Test under dash
+        run: sh test/node_status_test.sh
+      - name: Test under Debian bookworm dash and jq 1.6 (the Erigon image base)
+        run: >
+          docker run --rm -e NODE_STATUS_TOOLS -v "$PWD:/work" -w /work debian:bookworm-slim sh -c
+          "apt-get update -qq && apt-get install -qq -y jq >/dev/null && sh test/node_status_test.sh"

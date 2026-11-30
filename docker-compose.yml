@@ -5,11 +5,17 @@ services:
       context: erigon
       args:
         UPSTREAM_VERSION: v3.8.2
-        STAKER_SCRIPTS_VERSION: v0.1.2
+        STAKER_SCRIPTS_VERSION: v0.1.3
         DATA_DIR: /home/erigon/.local/share
     environment:
       EXTRA_OPTS: "--http.api=engine,eth,erigon,web3,net,debug,trace,txpool"
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/node-status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     ulimits:
       nofile:
         soft: 1000000
