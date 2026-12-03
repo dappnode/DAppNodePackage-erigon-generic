@@ -16,7 +16,11 @@
   "nodes": {
     "erigon": {
       "role": "execution",
-      "probe": { "kind": "ethereum-execution", "rpcPort": 8545, "enginePort": 8551 },
+      "probe": {
+        "kind": "ethereum-execution",
+        "rpcPort": 8545,
+        "enginePort": 8551
+      },
       "report": "healthcheck"
     }
   },
@@ -33,7 +37,7 @@
     {
       "arg": "UPSTREAM_VERSION",
       "repo": "erigontech/erigon",
-      "version": "v3.8.2"
+      "version": "v3.8.3"
     },
     {
       "arg": "STAKER_SCRIPTS_VERSION",
